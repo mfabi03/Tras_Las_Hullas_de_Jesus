@@ -1,0 +1,864 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <link rel="manifest" href="/manifest.json">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=yes">
+    <title>Tras Las Huellas · Registro</title>
+    <link href="https://fonts.googleapis.com/css2?family=Architects+Daughter&family=Quicksand:wght@400;600;700&display=swap" rel="stylesheet">
+    <style>
+        /* ---------- RESET & BASE ---------- */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Quicksand', sans-serif;
+            background: #FFF8E7; /* amarillo pastel cálido */
+            min-height: 100vh;
+            padding: 16px 12px 40px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+        }
+
+        .app-container {
+            max-width: 480px;
+            width: 100%;
+            background: #FFF8E7;
+            border-radius: 48px;
+            padding: 16px 14px 24px;
+            position: relative;
+            overflow: hidden;
+        }
+
+        /* ---------- ELEMENTOS DECORATIVOS ---------- */
+        .splash-top {
+            position: absolute;
+            top: -30px;
+            right: -20px;
+            width: 180px;
+            height: 180px;
+            background: rgba(123, 180, 255, 0.12);
+            border-radius: 60% 40% 50% 30% / 40% 50% 30% 60%;
+            transform: rotate(20deg);
+            z-index: 0;
+            pointer-events: none;
+        }
+
+        .splash-bottom {
+            position: absolute;
+            bottom: -40px;
+            left: -30px;
+            width: 200px;
+            height: 200px;
+            background: rgba(180, 130, 255, 0.06);
+            border-radius: 70% 30% 50% 40% / 50% 40% 60% 30%;
+            transform: rotate(-15deg);
+            z-index: 0;
+            pointer-events: none;
+        }
+
+        /* ---------- CABECERA ---------- */
+        .header {
+            position: relative;
+            z-index: 1;
+            text-align: center;
+            margin-bottom: 16px;
+        }
+
+        .illustration {
+            background: #B3D9FF; /* azul cielo brillante */
+            border-radius: 40px 40px 30px 30px;
+            padding: 14px 16px 10px;
+            box-shadow: 0 6px 0 rgba(70, 130, 200, 0.2);
+            position: relative;
+            overflow: hidden;
+            margin-bottom: 8px;
+        }
+
+        .illustration::after {
+            content: '';
+            position: absolute;
+            bottom: -20px;
+            right: -20px;
+            width: 120px;
+            height: 120px;
+            background: rgba(255, 255, 255, 0.15);
+            border-radius: 60% 40% 30% 70% / 50% 60% 40% 50%;
+            pointer-events: none;
+        }
+
+        .illustration-content {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            gap: 8px;
+            flex-wrap: wrap;
+            position: relative;
+            z-index: 1;
+        }
+
+        .illustration-content .icon-group {
+            display: flex;
+            gap: 4px;
+            align-items: center;
+        }
+
+        .illustration-content .icon-group span {
+            font-size: 2.6rem;
+            line-height: 1;
+            filter: drop-shadow(0 4px 8px rgba(0,0,0,0.05));
+        }
+
+        .illustration-content .icon-group .jesus-icon {
+            background: rgba(255, 255, 255, 0.3);
+            border-radius: 60px;
+            padding: 2px 8px;
+            font-size: 1.8rem;
+            display: flex;
+            align-items: center;
+            gap: 4px;
+            backdrop-filter: blur(2px);
+        }
+
+        .main-title {
+            font-family: 'Architects Daughter', cursive;
+            font-size: 2.2rem;
+            color: #7B3F9E; /* morado/lila vibrante */
+            text-shadow: 0 4px 0 rgba(123, 63, 158, 0.12);
+            letter-spacing: -0.5px;
+            line-height: 1.1;
+            margin-top: 2px;
+            position: relative;
+            z-index: 1;
+        }
+
+        .main-title small {
+            display: block;
+            font-family: 'Quicksand', sans-serif;
+            font-size: 0.9rem;
+            font-weight: 600;
+            color: #1A2B4C;
+            letter-spacing: 1px;
+            text-shadow: none;
+            margin-top: 2px;
+            opacity: 0.8;
+        }
+
+        /* ---------- FORMULARIO ---------- */
+        .form-card {
+            background: rgba(255, 255, 255, 0.85);
+            backdrop-filter: blur(8px);
+            border-radius: 32px;
+            padding: 18px 16px;
+            margin: 12px 0 16px;
+            border: 2px solid rgba(123, 180, 255, 0.25);
+            box-shadow: 0 6px 0 rgba(70, 130, 200, 0.06);
+            position: relative;
+            z-index: 1;
+        }
+
+        .form-row {
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+        }
+
+        .input-group {
+            display: flex;
+            flex-direction: column;
+            gap: 3px;
+        }
+
+        .input-group label {
+            font-size: 0.8rem;
+            font-weight: 600;
+            color: #4A5B7A;
+            letter-spacing: 0.3px;
+            margin-left: 4px;
+        }
+
+        .input-group input,
+        .input-group select {
+            background: #FFFCF5;
+            border: 2px solid #E8EDF5;
+            border-radius: 20px;
+            padding: 12px 16px;
+            font-family: 'Quicksand', sans-serif;
+            font-size: 0.95rem;
+            transition: 0.15s;
+            outline: none;
+            width: 100%;
+            -webkit-appearance: none;
+            appearance: none;
+            color: #1A2B4C;
+        }
+
+        .input-group input:focus,
+        .input-group select:focus {
+            border-color: #7BB4FF;
+            background: white;
+            box-shadow: 0 0 0 4px rgba(123, 180, 255, 0.15);
+        }
+
+        .input-group input.error {
+            border-color: #ef4444;
+            background: #fff5f5;
+        }
+
+        .input-group .error-msg {
+            color: #b91c1c;
+            font-size: 0.7rem;
+            margin-top: 2px;
+            padding-left: 8px;
+            min-height: 16px;
+        }
+
+        .btn-register {
+            background: #7BB4FF; /* azul cielo brillante */
+            border: none;
+            border-radius: 60px;
+            padding: 14px 20px;
+            font-family: 'Quicksand', sans-serif;
+            font-weight: 700;
+            font-size: 1rem;
+            color: #0A1A2B;
+            box-shadow: 0 6px 0 rgba(70, 130, 200, 0.25), 0 4px 16px rgba(123, 180, 255, 0.25);
+            cursor: pointer;
+            transition: all 0.08s ease;
+            width: 100%;
+            text-align: center;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+            letter-spacing: 0.3px;
+            margin-top: 4px;
+            position: relative;
+            z-index: 1;
+        }
+
+        .btn-register:active {
+            transform: translateY(4px);
+            box-shadow: 0 2px 0 rgba(70, 130, 200, 0.25);
+        }
+
+        /* ---------- FILTRO + CONTADOR ---------- */
+        .filter-section {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 6px;
+            margin-bottom: 14px;
+            background: rgba(255, 255, 255, 0.85);
+            backdrop-filter: blur(8px);
+            padding: 10px 12px;
+            border-radius: 60px;
+            border: 2px solid rgba(123, 180, 255, 0.2);
+            justify-content: center;
+            align-items: center;
+            position: relative;
+            z-index: 1;
+        }
+
+        .filter-btn {
+            background: transparent;
+            border: none;
+            padding: 5px 12px;
+            border-radius: 40px;
+            font-family: 'Quicksand', sans-serif;
+            font-size: 0.75rem;
+            font-weight: 600;
+            color: #4A5B7A;
+            cursor: pointer;
+            transition: 0.1s;
+            white-space: nowrap;
+            display: flex;
+            align-items: center;
+            gap: 4px;
+        }
+
+        .filter-btn .count-badge {
+            background: #E8EDF5;
+            color: #1A2B4C;
+            border-radius: 30px;
+            padding: 0 8px;
+            font-size: 0.65rem;
+            font-weight: 700;
+            line-height: 1.6;
+        }
+
+        .filter-btn.active {
+            background: #7BB4FF;
+            color: #0A1A2B;
+            box-shadow: 0 3px 8px rgba(123, 180, 255, 0.25);
+        }
+
+        .filter-btn.active .count-badge {
+            background: rgba(255, 255, 255, 0.3);
+            color: #0A1A2B;
+        }
+
+        .filter-btn:active {
+            opacity: 0.7;
+        }
+
+        /* ---------- TABLA ---------- */
+        .table-container {
+            background: rgba(255, 255, 255, 0.85);
+            backdrop-filter: blur(8px);
+            border-radius: 28px;
+            border: 2px solid rgba(123, 180, 255, 0.15);
+            overflow: hidden;
+            margin-top: 4px;
+            position: relative;
+            z-index: 1;
+        }
+
+        .table-header {
+            display: grid;
+            grid-template-columns: 1.8fr 0.8fr 1.2fr 1fr 0.9fr;
+            background: rgba(123, 180, 255, 0.08);
+            padding: 10px 14px;
+            font-size: 0.65rem;
+            font-weight: 700;
+            color: #4A5B7A;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+            border-bottom: 2px solid rgba(123, 180, 255, 0.1);
+            gap: 6px;
+        }
+
+        .table-row {
+            display: grid;
+            grid-template-columns: 1.8fr 0.8fr 1.2fr 1fr 0.9fr;
+            padding: 10px 14px;
+            border-bottom: 1px solid rgba(123, 180, 255, 0.08);
+            align-items: center;
+            gap: 6px;
+            font-size: 0.85rem;
+            transition: background 0.1s;
+        }
+
+        .table-row:last-child {
+            border-bottom: none;
+        }
+
+        .table-row .name-cell {
+            font-weight: 600;
+            color: #1A2B4C;
+        }
+
+        .table-row .name-cell small {
+            font-weight: 400;
+            font-size: 0.7rem;
+            color: #94a3b8;
+            margin-left: 4px;
+        }
+
+        .table-row .gender-cell {
+            font-size: 0.7rem;
+            color: #4A5B7A;
+            background: rgba(123, 180, 255, 0.12);
+            padding: 2px 10px;
+            border-radius: 30px;
+            text-align: center;
+            display: inline-block;
+            width: fit-content;
+            font-weight: 600;
+        }
+
+        .table-row .category-cell {
+            font-size: 0.65rem;
+            font-weight: 700;
+            color: #7B3F9E;
+            background: rgba(123, 63, 158, 0.08);
+            padding: 2px 10px;
+            border-radius: 30px;
+            text-align: center;
+            display: inline-block;
+            width: fit-content;
+        }
+
+        .table-row .payment-cell {
+            display: flex;
+            align-items: center;
+            gap: 6px;
+            cursor: pointer;
+            -webkit-tap-highlight-color: transparent;
+            user-select: none;
+            padding: 4px 10px;
+            border-radius: 30px;
+            background: rgba(123, 180, 255, 0.08);
+            width: fit-content;
+            transition: 0.1s;
+        }
+
+        .table-row .payment-cell:active {
+            opacity: 0.6;
+            transform: scale(0.95);
+        }
+
+        .payment-dot {
+            width: 12px;
+            height: 12px;
+            border-radius: 12px;
+            display: inline-block;
+            transition: 0.15s;
+            flex-shrink: 0;
+        }
+
+        .payment-dot.pagado {
+            background: #16a34a;
+            box-shadow: 0 0 0 2px rgba(22, 163, 74, 0.2);
+        }
+
+        .payment-dot.pendiente {
+            background: #dc2626;
+            box-shadow: 0 0 0 2px rgba(220, 38, 38, 0.2);
+        }
+
+        .payment-text {
+            font-weight: 600;
+            font-size: 0.65rem;
+            color: #1A2B4C;
+        }
+
+        .table-row .delete-cell {
+            justify-self: end;
+        }
+
+        .btn-delete-table {
+            background: transparent;
+            border: 1.5px solid #E8EDF5;
+            border-radius: 30px;
+            padding: 3px 12px;
+            font-family: 'Quicksand', sans-serif;
+            font-size: 0.65rem;
+            font-weight: 600;
+            color: #94a3b8;
+            cursor: pointer;
+            transition: 0.1s;
+            line-height: 1.6;
+        }
+
+        .btn-delete-table:active {
+            background: #fee2e2;
+            border-color: #f87171;
+            color: #b91c1c;
+        }
+
+        .empty-message {
+            text-align: center;
+            color: #94a3b8;
+            padding: 32px 16px;
+            font-size: 0.9rem;
+            background: rgba(255, 255, 255, 0.5);
+            border-radius: 28px;
+        }
+
+        .empty-message span {
+            font-size: 2.4rem;
+            display: block;
+            margin-bottom: 8px;
+        }
+
+        /* ---------- PIE DE PÁGINA ---------- */
+        .footer {
+            margin-top: 20px;
+            text-align: center;
+            color: #7B3F9E;
+            font-weight: 600;
+            font-size: 0.75rem;
+            letter-spacing: 0.5px;
+            position: relative;
+            z-index: 1;
+            padding-top: 10px;
+            border-top: 2px dashed rgba(123, 63, 158, 0.1);
+        }
+
+        .footer span {
+            display: inline-block;
+            background: rgba(123, 63, 158, 0.05);
+            padding: 2px 16px;
+            border-radius: 60px;
+        }
+
+        .footer-credit {
+            margin-top: 12px;
+            color: #A0B5D0;
+            font-size: 0.6rem;
+            text-align: center;
+            position: relative;
+            z-index: 1;
+        }
+
+        /* ---------- RESPONSIVE ---------- */
+        @media (max-width: 420px) {
+            .main-title { font-size: 1.8rem; }
+            .illustration-content .icon-group span { font-size: 2.2rem; }
+            .illustration-content .icon-group .jesus-icon { font-size: 1.5rem; padding: 2px 6px; }
+            .table-header { font-size: 0.55rem; padding: 8px 10px; gap: 4px; }
+            .table-row { padding: 8px 10px; font-size: 0.75rem; gap: 4px; }
+            .table-row .gender-cell,
+            .table-row .category-cell { font-size: 0.55rem; padding: 1px 6px; }
+            .payment-text { font-size: 0.55rem; }
+            .btn-delete-table { font-size: 0.55rem; padding: 2px 8px; }
+            .filter-btn { font-size: 0.65rem; padding: 4px 8px; }
+            .filter-btn .count-badge { font-size: 0.55rem; padding: 0 6px; }
+            .form-card { padding: 14px 12px; }
+        }
+
+        @media (max-width: 380px) {
+            .table-header {
+                grid-template-columns: 1.4fr 0.6fr 1fr 0.8fr 0.7fr;
+            }
+            .table-row {
+                grid-template-columns: 1.4fr 0.6fr 1fr 0.8fr 0.7fr;
+            }
+            .main-title { font-size: 1.5rem; }
+            .btn-register { font-size: 0.85rem; padding: 12px 16px; }
+        }
+    </style>
+</head>
+<body>
+    <div class="app-container">
+        <!-- Manchas decorativas -->
+        <div class="splash-top"></div>
+        <div class="splash-bottom"></div>
+
+        <!-- ========== CABECERA ========== -->
+        <header class="header">
+            <div class="illustration">
+                <div class="illustration-content">
+                    <div class="icon-group">
+                        <span>🐑</span>
+                        <span>🌿</span>
+                    </div>
+                    <div class="icon-group">
+                        <div class="jesus-icon">
+                            <span>✝️</span>
+                            <span style="font-size:1.4rem;">👶</span>
+                        </div>
+                    </div>
+                    <div class="icon-group">
+                        <span>☀️</span>
+                        <span>🐑</span>
+                    </div>
+                </div>
+            </div>
+            <h1 class="main-title">
+                Tras Las Huellas
+                <small>de Jesús · Registro de niños</small>
+            </h1>
+        </header>
+
+        <!-- ========== FORMULARIO ========== -->
+        <div class="form-card">
+            <form id="registerForm" autocomplete="off">
+                <div class="form-row">
+                    <div class="input-group">
+                        <label for="nombre">👦 Nombre</label>
+                        <input type="text" id="nombre" placeholder="Ej. Mateo" required>
+                        <div class="error-msg" id="nombreError"></div>
+                    </div>
+                    <div class="input-group">
+                        <label for="apellido">📋 Apellido</label>
+                        <input type="text" id="apellido" placeholder="Ej. Pérez" required>
+                        <div class="error-msg" id="apellidoError"></div>
+                    </div>
+                    <div class="input-group">
+                        <label for="edad">🎂 Edad (años)</label>
+                        <input type="number" id="edad" placeholder="3" min="3" required>
+                        <div class="error-msg" id="edadError"></div>
+                    </div>
+                    <div class="input-group">
+                        <label for="genero">⚧️ Género</label>
+                        <select id="genero">
+                            <option value="Niño">👦 Niño</option>
+                            <option value="Niña">👧 Niña</option>
+                        </select>
+                    </div>
+                    <button type="submit" class="btn-register">✨ Registrar niño / niña</button>
+                </div>
+            </form>
+        </div>
+
+        <!-- ========== FILTRO ========== -->
+        <div class="filter-section" id="filterSection">
+            <button class="filter-btn active" data-category="all">
+                Todos <span class="count-badge" id="countAll">0</span>
+            </button>
+            <button class="filter-btn" data-category="1">
+                3‑6 años <span class="count-badge" id="count1">0</span>
+            </button>
+            <button class="filter-btn" data-category="2">
+                7‑9 años <span class="count-badge" id="count2">0</span>
+            </button>
+            <button class="filter-btn" data-category="3">
+                10+ años <span class="count-badge" id="count3">0</span>
+            </button>
+        </div>
+
+        <!-- ========== LISTA ========== -->
+        <div id="tableContainer" class="table-container">
+            <!-- renderizado dinámico -->
+        </div>
+
+        <!-- ========== PIE DE PÁGINA ========== -->
+        <div class="footer">
+            <span>✝️ “Dejen que los niños vengan a mí” · Mateo 19:14</span>
+        </div>
+        <div class="footer-credit">datos en localStorage · offline</div>
+    </div>
+
+    <script>
+        (function() {
+            // ----- estado -----
+            let niños = [];
+            let filtroActual = 'all';
+
+            // DOM
+            const form = document.getElementById('registerForm');
+            const nombreInput = document.getElementById('nombre');
+            const apellidoInput = document.getElementById('apellido');
+            const edadInput = document.getElementById('edad');
+            const generoSelect = document.getElementById('genero');
+            const tableContainer = document.getElementById('tableContainer');
+            const filterBtns = document.querySelectorAll('.filter-btn');
+
+            const nombreError = document.getElementById('nombreError');
+            const apellidoError = document.getElementById('apellidoError');
+            const edadError = document.getElementById('edadError');
+
+            const countAll = document.getElementById('countAll');
+            const count1 = document.getElementById('count1');
+            const count2 = document.getElementById('count2');
+            const count3 = document.getElementById('count3');
+
+            // ----- helpers -----
+            function getCategoria(edad) {
+                if (edad >= 3 && edad <= 6) return '1';
+                if (edad >= 7 && edad <= 9) return '2';
+                if (edad >= 10) return '3';
+                return '';
+            }
+
+            function getCategoriaLabel(categoria) {
+                const map = { '1': '3-6', '2': '7-9', '3': '10+' };
+                return map[categoria] || '';
+            }
+
+            function cargarDatos() {
+                const stored = localStorage.getItem('niños_registro');
+                if (stored) {
+                    try {
+                        niños = JSON.parse(stored);
+                        niños = niños.map(n => ({ ...n, pagado: n.pagado === true }));
+                    } catch (e) { niños = []; }
+                } else {
+                    niños = [];
+                }
+                niños.sort((a, b) => (a.apellido + a.nombre).localeCompare(b.apellido + b.nombre));
+            }
+
+            function guardarDatos() {
+                localStorage.setItem('niños_registro', JSON.stringify(niños));
+            }
+
+            function actualizarContadores() {
+                const total = niños.length;
+                const c1 = niños.filter(n => n.categoria === '1').length;
+                const c2 = niños.filter(n => n.categoria === '2').length;
+                const c3 = niños.filter(n => n.categoria === '3').length;
+                countAll.textContent = total;
+                count1.textContent = c1;
+                count2.textContent = c2;
+                count3.textContent = c3;
+            }
+
+            // ----- renderizado -----
+            function renderList() {
+                let filtered = [];
+                if (filtroActual === 'all') {
+                    filtered = niños.slice();
+                } else {
+                    filtered = niños.filter(n => n.categoria === filtroActual);
+                }
+
+                actualizarContadores();
+
+                if (filtered.length === 0) {
+                    tableContainer.innerHTML = `
+                        <div class="empty-message">
+                            <span>🐑</span>
+                            ${filtroActual === 'all' ? 'Aún no hay niños registrados' : 'No hay niños en esta categoría'}
+                        </div>
+                    `;
+                    return;
+                }
+
+                let html = `
+                    <div class="table-header">
+                        <span>👤 Nombre</span>
+                        <span>⚧️</span>
+                        <span>📌 Categoría</span>
+                        <span>💰 Pago</span>
+                        <span style="text-align:right;">✕</span>
+                    </div>
+                `;
+
+                filtered.forEach((nino) => {
+                    const realIndex = niños.indexOf(nino);
+                    const categoriaLabel = getCategoriaLabel(nino.categoria);
+                    const pagoClass = nino.pagado ? 'pagado' : 'pendiente';
+                    const pagoText = nino.pagado ? 'Pagado' : 'Pendiente';
+
+                    html += `
+                        <div class="table-row" data-index="${realIndex}">
+                            <div class="name-cell">
+                                ${nino.nombre} ${nino.apellido}
+                                <small>${nino.edad}a</small>
+                            </div>
+                            <div><span class="gender-cell">${nino.genero === 'Niño' ? '👦' : '👧'}</span></div>
+                            <div><span class="category-cell">📌 ${categoriaLabel}</span></div>
+                            <div>
+                                <div class="payment-cell" data-index="${realIndex}">
+                                    <span class="payment-dot ${pagoClass}"></span>
+                                    <span class="payment-text">${pagoText}</span>
+                                </div>
+                            </div>
+                            <div class="delete-cell">
+                                <button class="btn-delete-table" data-index="${realIndex}">✕</button>
+                            </div>
+                        </div>
+                    `;
+                });
+
+                tableContainer.innerHTML = html;
+
+                // Eventos toggle pago
+                document.querySelectorAll('.payment-cell').forEach(el => {
+                    el.addEventListener('click', function(e) {
+                        e.stopPropagation();
+                        const idx = parseInt(this.dataset.index, 10);
+                        if (!isNaN(idx) && niños[idx]) {
+                            niños[idx].pagado = !niños[idx].pagado;
+                            guardarDatos();
+                            renderList();
+                        }
+                    });
+                });
+
+                // Eventos eliminar
+                document.querySelectorAll('.btn-delete-table').forEach(btn => {
+                    btn.addEventListener('click', function(e) {
+                        e.stopPropagation();
+                        const idx = parseInt(this.dataset.index, 10);
+                        if (!isNaN(idx) && niños[idx]) {
+                            if (confirm(`¿Eliminar a ${niños[idx].nombre} ${niños[idx].apellido}?`)) {
+                                niños.splice(idx, 1);
+                                guardarDatos();
+                                renderList();
+                            }
+                        }
+                    });
+                });
+            }
+
+            // ----- validación y registro -----
+            function validarFormulario() {
+                let valid = true;
+                const nombre = nombreInput.value.trim();
+                const apellido = apellidoInput.value.trim();
+                const edadStr = edadInput.value.trim();
+                const edad = Number(edadStr);
+
+                nombreError.textContent = '';
+                apellidoError.textContent = '';
+                edadError.textContent = '';
+                nombreInput.classList.remove('error');
+                apellidoInput.classList.remove('error');
+                edadInput.classList.remove('error');
+
+                if (!nombre) {
+                    nombreError.textContent = 'El nombre es obligatorio';
+                    nombreInput.classList.add('error');
+                    valid = false;
+                }
+                if (!apellido) {
+                    apellidoError.textContent = 'El apellido es obligatorio';
+                    apellidoInput.classList.add('error');
+                    valid = false;
+                }
+                if (!edadStr || isNaN(edad) || edad < 3 || !Number.isInteger(edad)) {
+                    edadError.textContent = 'Edad mínima 3 años (número entero)';
+                    edadInput.classList.add('error');
+                    valid = false;
+                }
+                return valid;
+            }
+
+            function registrarNino(event) {
+                event.preventDefault();
+                if (!validarFormulario()) return;
+
+                const nombre = nombreInput.value.trim();
+                const apellido = apellidoInput.value.trim();
+                const edad = Number(edadInput.value.trim());
+                const genero = generoSelect.value;
+                const categoria = getCategoria(edad);
+                if (!categoria) {
+                    edadError.textContent = 'Edad fuera de rango (3 años mínimo)';
+                    edadInput.classList.add('error');
+                    return;
+                }
+
+                niños.push({ nombre, apellido, edad, genero, categoria, pagado: false });
+                guardarDatos();
+                renderList();
+                form.reset();
+                nombreError.textContent = '';
+                apellidoError.textContent = '';
+                edadError.textContent = '';
+                nombreInput.classList.remove('error');
+                apellidoInput.classList.remove('error');
+                edadInput.classList.remove('error');
+                nombreInput.focus();
+            }
+
+            // ----- filtros -----
+            function initFiltros() {
+                filterBtns.forEach(btn => {
+                    btn.addEventListener('click', function() {
+                        filterBtns.forEach(b => b.classList.remove('active'));
+                        this.classList.add('active');
+                        filtroActual = this.dataset.category;
+                        renderList();
+                    });
+                });
+            }
+
+            // ----- inicio -----
+            function init() {
+                cargarDatos();
+                renderList();
+                initFiltros();
+                form.addEventListener('submit', registrarNino);
+            }
+
+            init();
+        })();
+         // Registrar Service Worker para offline
+    if ('serviceWorker' in navigator) {
+        navigator.serviceWorker.register('/sw.js')
+            .then(reg => console.log('✅ SW registrado correctamente'))
+            .catch(err => console.log('❌ Error al registrar SW:', err));
+    }
+    </script>
+</body>
+</html>
